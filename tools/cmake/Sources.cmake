@@ -45,6 +45,8 @@ set(PRACTICE_TAKES_SOURCES
     src/application/shell/ui/library/LibraryWindow.h
     src/application/shell/ui/library/MainComponentLibrary.cpp
     src/application/shell/ui/library/MainComponentTakePlayback.cpp
+    src/application/shell/ui/library/PreviewCache.cpp
+    src/application/shell/ui/library/PreviewCache.h
     src/application/shell/ui/library/SongPreviews.cpp
     src/application/shell/ui/library/SongPreviews.h
     src/application/shell/ui/main_window/MainTitleBar.h
@@ -399,6 +401,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/tests/application/testcontrol/SyntheticTakeTests.cpp
     src/tests/application/testcontrol/ApprovedStatesManifestTests.cpp
     src/tests/application/theme/AppLookAndFeelTests.cpp
+    src/tests/application/shell/ui/library/PreviewCacheTests.cpp
     src/tests/application/shell/ui/library/SongPreviewsTests.cpp
     src/tests/application/theme/IconsTests.cpp
     src/tests/application/theme/MiniStaffTests.cpp
@@ -523,6 +526,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/application/localisation/TakeText.cpp
     src/application/search/SearchCatalogue.cpp
     src/application/shell/ui/score/BundledSampleScore.cpp
+    src/application/shell/ui/library/PreviewCache.cpp
     src/application/shell/ui/library/SongPreviews.cpp
     src/application/shell/ui/score/ScoreImportSummary.cpp
     src/application/shell/ui/workspace/model/WorkspaceCatalogCodec.cpp

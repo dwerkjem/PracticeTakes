@@ -11,6 +11,15 @@ SongPreviews::SongPreviews(
 {
 }
 
+void SongPreviews::keepIn(const juce::File& folder, const juce::String& drawnBy)
+{
+    if (cache == nullptr || folder != cacheFolder)
+    {
+        cacheFolder = folder;
+        cache = std::make_shared<PreviewCache>(folder, drawnBy);
+    }
+}
+
 void SongPreviews::show(const std::vector<library::SongEntry>& songs)
 {
     std::map<juce::String, Picture> kept;
@@ -79,11 +88,22 @@ void SongPreviews::drawNext()
     const Wanted next = std::move(queue.front());
     queue.pop_front();
     work.post(
-        [next, drawer = renderer,
+        [next, drawer = renderer, kept = cache,
          weakThis = juce::WeakReference<SongPreviews>(this)]() -> library::BackgroundWork::Finish
         {
-            const auto imported = score::musicxml::importMusicXmlFile(next.file);
-            const juce::Image image = drawer->render(imported.score, pictureWidth, pictureHeight);
+            const juce::String name =
+                kept != nullptr ? PreviewCache::nameFor(next.file) : juce::String();
+            juce::Image image =
+                kept != nullptr ? kept->find(name, pictureWidth, pictureHeight) : juce::Image();
+            if (image.isNull())
+            {
+                const auto imported = score::musicxml::importMusicXmlFile(next.file);
+                image = drawer->render(imported.score, pictureWidth, pictureHeight);
+                if (kept != nullptr && image.isValid())
+                {
+                    kept->keep(name, image);
+                }
+            }
             return [next, image, weakThis]
             {
                 if (SongPreviews* self = weakThis.get())

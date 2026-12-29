@@ -196,6 +196,12 @@ void MainComponent::refreshLibrary()
     // launch has not done it yet (a few kilobytes, as openSampleScore says).
     static_cast<void>(bundled_sample::installBundledSampleScore());
     const juce::File samples = bundled_sample::defaultFolder();
+    // Beside the samples, in the application's own data and not the library:
+    // the library is the user's to back up, and these can be drawn again.
+    songPreviews.keepIn(
+        scratchLibraryFolder != juce::File() ? scratchLibraryFolder.getChildFile(".previews")
+                                             : samples.getSiblingFile("Previews"),
+        ProjectInfo::versionString);
     const Safe safeThis(this);
     libraryWork.post(
         [layout, samples, safeThis]() -> library::BackgroundWork::Finish

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "../../../../features/score/ScorePreview.h"
+#include "PreviewCache.h"
 #include "platform/library/BackgroundWork.h"
 #include "platform/library/LibraryListing.h"
 
@@ -38,6 +39,11 @@ class SongPreviews
     // `whenChanged` is called each time a picture arrives. `backgroundWork` is
     // borrowed and must outlive this.
     SongPreviews(library::BackgroundWork& backgroundWork, std::function<void()> whenChanged);
+
+    // Keep the pictures in `folder` between sessions, marked as drawn by
+    // `drawnBy`, and look there before drawing one. Until this is called they
+    // are kept in memory only.
+    void keepIn(const juce::File& folder, const juce::String& drawnBy);
 
     // Draw a picture of each of `songs` that has none, in their order, and let
     // go of any that belong to no song here or to a file since changed.
@@ -70,6 +76,9 @@ class SongPreviews
     library::BackgroundWork& work;
     std::function<void()> changed;
     std::shared_ptr<const ScorePreviewRenderer> renderer;
+    // Used only by the jobs, which run one at a time.
+    std::shared_ptr<PreviewCache> cache;
+    juce::File cacheFolder;
     std::map<juce::String, Picture> pictures;
     std::deque<Wanted> queue;
     bool drawing = false;

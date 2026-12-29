@@ -44,6 +44,11 @@ class ScratchFolder
         return entry;
     }
 
+    [[nodiscard]] juce::File previews() const
+    {
+        return folder.getChildFile("Previews");
+    }
+
   private:
     juce::File folder;
 };
@@ -121,4 +126,36 @@ TEST_CASE("stopping leaves the rest undrawn, and going away is safe", "[library]
     previews.reset();
     work.finishAll();
     CHECK(arrived == 1);
+}
+
+TEST_CASE("a picture kept on disk is used by the next session", "[library][previews]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceRunning;
+    const ScratchFolder scratch;
+    library::BackgroundWork work;
+    const std::vector<library::SongEntry> songs{scratch.song("a.musicxml")};
+    {
+        SongPreviews first(work, nullptr);
+        first.keepIn(scratch.previews(), "1.0");
+        first.show(songs);
+        work.finishAll();
+        REQUIRE(first.of(songs[0].file).isValid());
+    }
+
+    // Put another picture where this song's is kept: the next session shows
+    // that one, so it did not draw its own.
+    juce::Image marked(
+        juce::Image::SingleChannel, SongPreviews::pictureWidth, SongPreviews::pictureHeight, true,
+        juce::SoftwareImageType());
+    marked.setPixelAt(3, 5, juce::Colours::black);
+    PreviewCache(scratch.previews(), "1.0").keep(PreviewCache::nameFor(songs[0].file), marked);
+
+    SongPreviews second(work, nullptr);
+    second.keepIn(scratch.previews(), "1.0");
+    second.show(songs);
+    work.finishAll();
+    const juce::Image shown = second.of(songs[0].file);
+    REQUIRE(shown.isValid());
+    CHECK(shown.getPixelAt(3, 5).getAlpha() == 255);
+    CHECK(shown.getPixelAt(4, 5).getAlpha() == 0);
 }

@@ -49,6 +49,20 @@ thread, and the list SHALL be usable before they are ready.
 - **WHEN** a song does not import, or has no staff that names pitches
 - **THEN** it is listed without a picture
 
+### Requirement: Song pictures are kept between sessions
+Pictures SHALL be kept on disk outside the library folder, up to a fixed
+number, and SHALL be used in later sessions while the song's contents and the
+application's version are the same. Losing them SHALL cost only drawing them
+again.
+
+#### Scenario: An edited song
+- **WHEN** a song's file is changed and the library is listed again
+- **THEN** its picture is drawn again, and no other song's is
+
+#### Scenario: A deleted or damaged cache
+- **WHEN** the kept pictures are missing or cannot be read
+- **THEN** the pictures are drawn again and nothing is reported
+
 ### Requirement: Songs open and takes are reviewed from the library
 Opening a song from the library SHALL import it as Open Score does. Reviewing a
 take SHALL make the take's own copy of its score the current score, and SHALL

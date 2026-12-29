@@ -219,6 +219,28 @@ folder itself.
   score feature's, the listing is the platform's, and neither may include the
   other.
 
+### 13. A preview is kept under its song's contents
+
+Decision 9 said path, content hash and modification time. **The hash alone is
+the key.** The path and time could only save reading the file, which is a few
+kilobytes against an import and two layouts, and each would lose a picture that
+is still right: a song renamed, moved, or restored from a backup. Within a
+session, `SongPreviews` still goes by path, size and time, so listing again
+reads nothing.
+
+- **In the application's own data**, `Previews/` beside `Samples/`, not in the
+  library: the library is the user's to see and back up.
+- **Marked with the application's version**, and ignored by any other. A release
+  that engraves differently then shows no old picture, with no number to
+  remember to raise.
+- **At most 2,000 pictures**, some 20 MB. The longest unused go first, looked at
+  on the first picture kept in a session and every 64th after.
+- **The alpha channel, compressed**, rather than a PNG, which has no
+  single-channel form JUCE will read back as one.
+- **Every failure means drawing it again.** Nothing is reported.
+- A score with nothing to draw is not remembered, so it is imported once a
+  session.
+
 ## Risks / Trade-offs
 
 - **Disk use grows with practice.** Nothing is deleted automatically, which is
