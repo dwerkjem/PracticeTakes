@@ -287,6 +287,10 @@ MediaKeyFollower::Shell MainComponent::mediaKeyActions()
     actions.raise = [this]
     {
         auto* top = getTopLevelComponent();
+        if (top == nullptr)
+        {
+            return;
+        }
         if (auto* window = dynamic_cast<juce::ResizableWindow*>(top))
         {
             window->setMinimised(false);
