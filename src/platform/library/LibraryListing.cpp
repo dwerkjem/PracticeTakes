@@ -11,23 +11,16 @@ namespace
 {
 using library::SongEntry;
 
-// What decides whether a cached entry is still the file's.
-struct Key
-{
-    std::int64_t size = 0;
-    std::int64_t modifiedMs = 0;
+using library::FileStamp;
 
-    bool operator==(const Key&) const = default;
-};
-
-Key keyOf(const juce::File& file)
+FileStamp stampOf(const juce::File& file)
 {
     return {file.getSize(), file.getLastModificationTime().toMilliseconds()};
 }
 
 struct Cached
 {
-    Key key;
+    FileStamp stamp;
     SongEntry entry;
 };
 
@@ -44,7 +37,7 @@ std::map<juce::String, Cached> readIndex(const juce::File& file)
         for (const juce::var& song : *songs)
         {
             Cached cached;
-            cached.key = {
+            cached.stamp = {
                 static_cast<juce::int64>(song["size"]), static_cast<juce::int64>(song["modified"])};
             cached.entry.title = song["title"].toString().toStdString();
             cached.entry.composer = song["composer"].toString().toStdString();
@@ -69,8 +62,8 @@ void writeIndex(const juce::File& file, const std::map<juce::String, Cached>& in
     {
         auto* song = new juce::DynamicObject();
         song->setProperty("name", name);
-        song->setProperty("size", static_cast<juce::int64>(cached.key.size));
-        song->setProperty("modified", static_cast<juce::int64>(cached.key.modifiedMs));
+        song->setProperty("size", static_cast<juce::int64>(cached.stamp.size));
+        song->setProperty("modified", static_cast<juce::int64>(cached.stamp.modifiedMs));
         song->setProperty("title", juce::String(cached.entry.title));
         song->setProperty("composer", juce::String(cached.entry.composer));
         song->setProperty("readable", cached.entry.readable);
@@ -139,19 +132,20 @@ std::vector<SongEntry> songsIn(
         {
             continue;
         }
-        const Key key = keyOf(file);
+        const FileStamp stamp = stampOf(file);
         Cached cached;
         if (const auto found = index.find(file.getFileName());
-            found != index.end() && found->second.key == key)
+            found != index.end() && found->second.stamp == stamp)
         {
             cached = found->second;
         }
         else
         {
-            cached = {key, read(file)};
+            cached = {stamp, read(file)};
             changed = true;
         }
         cached.entry.file = file;
+        cached.entry.stamp = stamp;
         cached.entry.builtIn = builtIn;
         cached.entry.addedMs = file.getCreationTime().toMilliseconds();
         songs.push_back(cached.entry);

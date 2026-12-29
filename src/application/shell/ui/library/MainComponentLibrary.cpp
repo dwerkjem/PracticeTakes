@@ -88,6 +88,8 @@ void MainComponent::showLibrary()
                 safeThis->startScoreImport(file);
             }
         };
+        commands.previewOf = [safeThis](const juce::File& file)
+        { return safeThis != nullptr ? safeThis->songPreviews.of(file) : juce::Image(); };
         commands.addSongs = [safeThis]
         {
             if (safeThis != nullptr)
@@ -169,6 +171,7 @@ void MainComponent::showLibrary()
 
 void MainComponent::closeLibrary()
 {
+    songPreviews.stop();
     libraryWindow.reset();
 }
 
@@ -183,6 +186,7 @@ void MainComponent::refreshLibrary()
     libraryWindow->showFolder(layout.root, reachable);
     if (!reachable)
     {
+        songPreviews.stop();
         libraryWindow->showSongs({});
         libraryWindow->showTakes({});
         return;
@@ -192,6 +196,12 @@ void MainComponent::refreshLibrary()
     // launch has not done it yet (a few kilobytes, as openSampleScore says).
     static_cast<void>(bundled_sample::installBundledSampleScore());
     const juce::File samples = bundled_sample::defaultFolder();
+    // Beside the samples, in the application's own data and not the library:
+    // the library is the user's to back up, and these can be drawn again.
+    songPreviews.keepIn(
+        scratchLibraryFolder != juce::File() ? scratchLibraryFolder.getChildFile(".previews")
+                                             : samples.getSiblingFile("Previews"),
+        ProjectInfo::versionString);
     const Safe safeThis(this);
     libraryWork.post(
         [layout, samples, safeThis]() -> library::BackgroundWork::Finish
@@ -204,6 +214,7 @@ void MainComponent::refreshLibrary()
             {
                 if (safeThis != nullptr && safeThis->libraryWindow != nullptr)
                 {
+                    safeThis->songPreviews.show(*songs);
                     safeThis->libraryWindow->showSongs(std::move(*songs));
                     safeThis->libraryWindow->showTakes(std::move(*takes));
                 }

@@ -50,10 +50,12 @@
 
 ## 5. Previews (from `score-library`)
 
-- [ ] 5.1 Render a song's first system to an image through the engraving
+- [x] 5.1 Render a song's first system to an image through the engraving
       layer, off the message thread, and show it in the Songs list.
-- [ ] 5.2 The preview cache on disk, keyed by path, content hash and time,
+      See design.md decision 12.
+- [x] 5.2 The preview cache on disk, keyed by path, content hash and time,
       versioned and disposable.
+      Keyed by content hash alone; see design.md decision 13 for why.
 
 ## 6. Other folders (from `score-library`)
 

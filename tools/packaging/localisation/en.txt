@@ -928,6 +928,7 @@ language: English
 "menu.file.library" = "Library…"
 "library.tab.songs" = "Songs"
 "library.tab.takes" = "Takes"
+"library.column.preview" = "Preview"
 "library.column.title" = "Title"
 "library.column.composer" = "Composer"
 "library.column.parts" = "Parts"

@@ -198,6 +198,49 @@ folder itself.
   be read)"** in its title cell, rather than with an icon, so the state is read
   and not guessed.
 
+### 12. A preview is a wordless mask in the song's row
+
+- **In the row, not a pane for the selected song.** The point is recognising a
+  piece among others, which a pane showing one at a time does not do. It costs
+  taller rows, so fewer songs show at once.
+- **No words.** Lyrics, dynamics, tempo and part names are about three pixels
+  tall at this size. Leaving them out also keeps typefaces off the worker
+  thread; the music glyphs are outlines converted beforehand.
+- **An alpha mask**, filled with the list's text colour when painted. One
+  picture serves both themes and a selected row, and so will one cache entry
+  (5.2).
+- **Laid out twice.** The first pass finds how tall the system is, the second
+  lays it out to the width that height's scale leaves, so a solo line and a
+  piano score both fill the row. Below three pixels to a staff space the lines
+  run together, so a taller system is cut at the foot rather than shrunk.
+- **One queued at a time**, each posting the next, so a take the user asks to
+  review waits behind one picture.
+- **The shell joins the two halves** (`SongPreviews`): the renderer is the
+  score feature's, the listing is the platform's, and neither may include the
+  other.
+
+### 13. A preview is kept under its song's contents
+
+Decision 9 said path, content hash and modification time. **The hash alone is
+the key.** The path and time could only save reading the file, which is a few
+kilobytes against an import and two layouts, and each would lose a picture that
+is still right: a song renamed, moved, or restored from a backup. Within a
+session, `SongPreviews` still goes by path, size and time, so listing again
+reads nothing.
+
+- **In the application's own data**, `Previews/` beside `Samples/`, not in the
+  library: the library is the user's to see and back up.
+- **Marked with the application's version**, and ignored by any other. A release
+  that engraves differently then shows no old picture, with no number to
+  remember to raise.
+- **At most 2,000 pictures**, some 20 MB. The longest unused go first, looked at
+  on the first picture kept in a session and every 64th after.
+- **The alpha channel, compressed**, rather than a PNG, which has no
+  single-channel form JUCE will read back as one.
+- **Every failure means drawing it again.** Nothing is reported.
+- A score with nothing to draw is not remembered, so it is imported once a
+  session.
+
 ## Risks / Trade-offs
 
 - **Disk use grows with practice.** Nothing is deleted automatically, which is

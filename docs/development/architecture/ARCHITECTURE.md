@@ -411,6 +411,20 @@ default, with `Songs/` and `Takes/`.
   the shell for everything else. Reviewing a saved take publishes its own score
   through `ScoreImportState::apply` and gives the take to
   `TakeRecorder::keep`. No tool reaches the library.
+- **`SongPreviews`** (`shell/ui/library/`) holds the picture beside each song:
+  its first system, drawn by `ScorePreviewRenderer` (`features/score/`) through
+  the Score View's own layout and painter, on `BackgroundWork`'s thread. It is
+  the shell's because it joins a feature's renderer to the library's listing,
+  and neither may know the other. Each picture posts the next, so a take the
+  user opens waits behind one of them and not behind all. A picture is an alpha
+  mask filled with the text's colour, so a theme change redraws nothing, and it
+  has no words, so the worker never touches a typeface.
+- **`PreviewCache`** keeps those pictures between sessions, in `Previews/`
+  beside `Samples/` in the application's own data. Each is named by a hash of
+  its song's contents and marked with the application's version, and at most
+  2,000 are kept. It is disposable: any failure means drawing the picture again.
+  While working on the engraving, delete that folder to see a change in the
+  Library, because the version has not moved.
 - **`--test-control` uses a scratch library** in the temporary folder, emptied
   at every state and removed at exit, so a capture never touches the user's.
 - **The library folder is a local setting** (`library.folder`), which no

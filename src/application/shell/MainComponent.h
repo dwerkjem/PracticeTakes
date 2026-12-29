@@ -27,6 +27,7 @@
 #include "state/following/KeyInForceFollower.h"
 #include "state/following/TargetClockFollower.h"
 #include "ui/library/LibraryWindow.h"
+#include "ui/library/SongPreviews.h"
 #include "ui/main_window/TransportStrip.h"
 #include "ui/score/ScoreImportJob.h"
 #include "ui/score/ScoreImportState.h"
@@ -572,6 +573,15 @@ class MainComponent final
     LibraryTakeWatcher libraryTakeWatcher{*this};
     library::TakeSaver takeSaver;
     library::BackgroundWork libraryWork;
+    // The pictures beside the Library's songs, drawn on `libraryWork`.
+    SongPreviews songPreviews{
+        libraryWork, [this]
+        {
+            if (libraryWindow != nullptr)
+            {
+                libraryWindow->previewsChanged();
+            }
+        }};
     juce::String libraryFolderSetting;
     juce::File scratchLibraryFolder;
     juce::String libraryStatus;
