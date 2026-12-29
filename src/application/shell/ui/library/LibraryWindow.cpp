@@ -10,6 +10,10 @@
 namespace
 {
 constexpr int libraryRowHeight = 28;
+// Tall enough for a voice and piano's three staves to be told apart.
+constexpr int songRowHeight = 72;
+constexpr int previewPadding = 4;
+constexpr int previewColumn = 5;
 constexpr int buttonHeight = 30;
 constexpr int gap = 8;
 
@@ -108,10 +112,11 @@ class LibraryWindow::Content final : public juce::Component
         songs.table.setModel(&songs.model);
         takes.table.setModel(&takes.model);
         auto& songHeader = songs.table.getHeader();
-        songHeader.addColumn(l10n::text("library.column.title"), 1, 260, 80);
-        songHeader.addColumn(l10n::text("library.column.composer"), 2, 160, 60);
-        songHeader.addColumn(l10n::text("library.column.parts"), 3, 200, 60);
-        songHeader.addColumn(l10n::text("library.column.added"), 4, 130, 80);
+        songHeader.addColumn(l10n::text("library.column.preview"), previewColumn, 300, 120);
+        songHeader.addColumn(l10n::text("library.column.title"), 1, 210, 80);
+        songHeader.addColumn(l10n::text("library.column.composer"), 2, 130, 60);
+        songHeader.addColumn(l10n::text("library.column.parts"), 3, 110, 60);
+        songHeader.addColumn(l10n::text("library.column.added"), 4, 120, 80);
         auto& takeHeader = takes.table.getHeader();
         takeHeader.addColumn(l10n::text("library.column.recorded"), 1, 140, 80);
         takeHeader.addColumn(l10n::text("library.column.song"), 2, 230, 80);
@@ -208,6 +213,11 @@ class LibraryWindow::Content final : public juce::Component
         songs.table.repaint();
         filterTakes();
         updateButtons();
+    }
+
+    void previewsChanged()
+    {
+        songs.table.repaint();
     }
 
     void setTakes(std::vector<library::TakeEntry> entries)
@@ -337,6 +347,7 @@ class LibraryWindow::Content final : public juce::Component
             thisSongOnly.setBounds(actions);
         }
 
+        songs.table.setRowHeight(appearance::scaledFor(*this, songRowHeight));
         songs.table.setBounds(bounds);
         takes.table.setBounds(bounds);
         emptyLabel.setBounds(bounds.reduced(24));
@@ -365,6 +376,11 @@ class LibraryWindow::Content final : public juce::Component
                 return;
             }
             const auto& song = owner->songs.entries[static_cast<std::size_t>(row)];
+            if (column == previewColumn)
+            {
+                owner->paintPreview(graphics, song, width, height);
+                return;
+            }
             juce::String text;
             switch (column)
             {
@@ -523,6 +539,25 @@ class LibraryWindow::Content final : public juce::Component
         graphics.drawText(text, 6, 0, width - 10, height, juce::Justification::centredLeft, true);
     }
 
+    void
+    paintPreview(juce::Graphics& graphics, const library::SongEntry& song, int width, int height)
+    {
+        const juce::Image picture =
+            commands.previewOf ? commands.previewOf(song.file) : juce::Image();
+        if (picture.isNull())
+        {
+            return;
+        }
+        graphics.setColour(getLookAndFeel().findColour(juce::ListBox::textColourId));
+        graphics.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+        graphics.drawImage(
+            picture,
+            juce::Rectangle<int>(width, height)
+                .reduced(previewPadding + 2, previewPadding)
+                .toFloat(),
+            juce::RectanglePlacement::xLeft | juce::RectanglePlacement::yMid, true);
+    }
+
     [[nodiscard]] const library::SongEntry* selectedSong() const
     {
         const int row = songs.table.getSelectedRow();
@@ -678,6 +713,11 @@ void LibraryWindow::showSongs(std::vector<library::SongEntry> songs)
 void LibraryWindow::showTakes(std::vector<library::TakeEntry> takes)
 {
     content->setTakes(std::move(takes));
+}
+
+void LibraryWindow::previewsChanged()
+{
+    content->previewsChanged();
 }
 
 void LibraryWindow::showFolder(const juce::File& folder, bool reachable)

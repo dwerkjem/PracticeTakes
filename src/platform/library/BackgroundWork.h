@@ -29,7 +29,8 @@ class BackgroundWork final : private juce::Thread, private juce::AsyncUpdater
 
     void post(Job job);
 
-    // Block until every posted job has run, then run what each handed back.
+    // Block until every posted job has run, and run what each handed back,
+    // until none of those has posted another.
     // For tests and the capture harness.
     void finishAll();
 

@@ -88,6 +88,8 @@ void MainComponent::showLibrary()
                 safeThis->startScoreImport(file);
             }
         };
+        commands.previewOf = [safeThis](const juce::File& file)
+        { return safeThis != nullptr ? safeThis->songPreviews.of(file) : juce::Image(); };
         commands.addSongs = [safeThis]
         {
             if (safeThis != nullptr)
@@ -169,6 +171,7 @@ void MainComponent::showLibrary()
 
 void MainComponent::closeLibrary()
 {
+    songPreviews.stop();
     libraryWindow.reset();
 }
 
@@ -183,6 +186,7 @@ void MainComponent::refreshLibrary()
     libraryWindow->showFolder(layout.root, reachable);
     if (!reachable)
     {
+        songPreviews.stop();
         libraryWindow->showSongs({});
         libraryWindow->showTakes({});
         return;
@@ -204,6 +208,7 @@ void MainComponent::refreshLibrary()
             {
                 if (safeThis != nullptr && safeThis->libraryWindow != nullptr)
                 {
+                    safeThis->songPreviews.show(*songs);
                     safeThis->libraryWindow->showSongs(std::move(*songs));
                     safeThis->libraryWindow->showTakes(std::move(*takes));
                 }

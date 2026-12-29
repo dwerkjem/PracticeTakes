@@ -45,6 +45,8 @@ set(PRACTICE_TAKES_SOURCES
     src/application/shell/ui/library/LibraryWindow.h
     src/application/shell/ui/library/MainComponentLibrary.cpp
     src/application/shell/ui/library/MainComponentTakePlayback.cpp
+    src/application/shell/ui/library/SongPreviews.cpp
+    src/application/shell/ui/library/SongPreviews.h
     src/application/shell/ui/main_window/MainTitleBar.h
     src/application/shell/ui/main_window/MicrophoneWarning.h
     src/application/shell/ui/main_window/PlaybackMixPanel.h
@@ -164,6 +166,8 @@ set(PRACTICE_TAKES_SOURCES
     src/features/score/ScoreGlyphPainter.cpp
     src/features/score/SmuflEngraving.cpp
     src/features/score/ScoreGlyphPainter.h
+    src/features/score/ScorePreview.cpp
+    src/features/score/ScorePreview.h
     src/features/score/SmuflEngraving.h
     src/features/score/ScoreViewComponent.cpp
     src/features/score/ScoreViewComponent.h
@@ -395,6 +399,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/tests/application/testcontrol/SyntheticTakeTests.cpp
     src/tests/application/testcontrol/ApprovedStatesManifestTests.cpp
     src/tests/application/theme/AppLookAndFeelTests.cpp
+    src/tests/application/shell/ui/library/SongPreviewsTests.cpp
     src/tests/application/theme/IconsTests.cpp
     src/tests/application/theme/MiniStaffTests.cpp
     src/tests/application/theme/MusicFontTests.cpp
@@ -422,6 +427,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/tests/features/notes/NoteViewModelTests.cpp
     src/tests/features/nownext/NowNextModelTests.cpp
     src/tests/features/score/ScoreViewSettingsTests.cpp
+    src/tests/features/score/ScorePreviewTests.cpp
     src/tests/features/score/SmuflEngravingTests.cpp
     src/tests/features/score/engraving/AccidentalStackingTests.cpp
     src/tests/features/score/engraving/BeamGeometryTests.cpp
@@ -447,6 +453,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/tests/platform/audio/PitchDetectorTests.cpp
     src/tests/platform/audio/SharedPitchAnalysisTests.cpp
     src/tests/platform/library/LibraryLayoutTests.cpp
+    src/tests/platform/library/BackgroundWorkTests.cpp
     src/tests/platform/library/LibraryListingTests.cpp
     src/tests/platform/library/TakeExportTests.cpp
     src/tests/platform/library/TakeFilesTests.cpp
@@ -516,6 +523,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/application/localisation/TakeText.cpp
     src/application/search/SearchCatalogue.cpp
     src/application/shell/ui/score/BundledSampleScore.cpp
+    src/application/shell/ui/library/SongPreviews.cpp
     src/application/shell/ui/score/ScoreImportSummary.cpp
     src/application/shell/ui/workspace/model/WorkspaceCatalogCodec.cpp
     src/application/testcontrol/ApprovedWindowStates.cpp
@@ -534,6 +542,8 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/platform/pitch/PitchTracker.cpp
     src/features/performance/ApplicationLaunchTimer.cpp
     src/features/score/ScoreViewSettings.cpp
+    src/features/score/ScoreGlyphPainter.cpp
+    src/features/score/ScorePreview.cpp
     src/features/score/SmuflEngraving.cpp
     src/features/score/engraving/AccidentalStacking.cpp
     src/features/score/engraving/BeamGeometry.cpp
@@ -569,6 +579,7 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/platform/transport/ScoreSynth.cpp
     src/platform/transport/PracticeClock.cpp
     src/platform/library/LibraryLayout.cpp
+    src/platform/library/BackgroundWork.cpp
     src/platform/library/LibraryListing.cpp
     src/platform/library/TakeExport.cpp
     src/platform/library/TakeFiles.cpp

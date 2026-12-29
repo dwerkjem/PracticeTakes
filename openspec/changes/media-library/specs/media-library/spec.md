@@ -36,6 +36,19 @@ length, the inputs it used, and how it ended, newest first.
 - **THEN** the take is still listed under the song's title and can still be
   reviewed
 
+### Requirement: Each song shows how it begins
+The Songs list SHALL show a picture of each readable song's first system,
+engraved as the Score View engraves it. Pictures SHALL be drawn off the message
+thread, and the list SHALL be usable before they are ready.
+
+#### Scenario: Opening the library
+- **WHEN** the Library window opens on songs with no picture yet
+- **THEN** the songs are listed at once, and each picture appears when drawn
+
+#### Scenario: A song that cannot be pictured
+- **WHEN** a song does not import, or has no staff that names pitches
+- **THEN** it is listed without a picture
+
 ### Requirement: Songs open and takes are reviewed from the library
 Opening a song from the library SHALL import it as Open Score does. Reviewing a
 take SHALL make the take's own copy of its score the current score, and SHALL

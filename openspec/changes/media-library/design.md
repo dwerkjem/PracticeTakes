@@ -198,6 +198,27 @@ folder itself.
   be read)"** in its title cell, rather than with an icon, so the state is read
   and not guessed.
 
+### 12. A preview is a wordless mask in the song's row
+
+- **In the row, not a pane for the selected song.** The point is recognising a
+  piece among others, which a pane showing one at a time does not do. It costs
+  taller rows, so fewer songs show at once.
+- **No words.** Lyrics, dynamics, tempo and part names are about three pixels
+  tall at this size. Leaving them out also keeps typefaces off the worker
+  thread; the music glyphs are outlines converted beforehand.
+- **An alpha mask**, filled with the list's text colour when painted. One
+  picture serves both themes and a selected row, and so will one cache entry
+  (5.2).
+- **Laid out twice.** The first pass finds how tall the system is, the second
+  lays it out to the width that height's scale leaves, so a solo line and a
+  piano score both fill the row. Below three pixels to a staff space the lines
+  run together, so a taller system is cut at the foot rather than shrunk.
+- **One queued at a time**, each posting the next, so a take the user asks to
+  review waits behind one picture.
+- **The shell joins the two halves** (`SongPreviews`): the renderer is the
+  score feature's, the listing is the platform's, and neither may include the
+  other.
+
 ## Risks / Trade-offs
 
 - **Disk use grows with practice.** Nothing is deleted automatically, which is

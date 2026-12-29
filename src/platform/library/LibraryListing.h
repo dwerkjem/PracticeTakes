@@ -17,9 +17,20 @@
 // worker thread. JUCE core only; tested against a temporary folder.
 namespace library
 {
+// What tells whether a file is still the one that was read: anything kept
+// about a file is kept with its stamp, and is stale when they differ.
+struct FileStamp
+{
+    std::int64_t size = 0;
+    std::int64_t modifiedMs = 0;
+
+    bool operator==(const FileStamp&) const = default;
+};
+
 struct SongEntry
 {
     juce::File file;
+    FileStamp stamp;
     std::string title;
     std::string composer;
     std::vector<std::string> parts;

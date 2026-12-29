@@ -32,8 +32,11 @@ a file that cannot be read is not copied. Opening the same file again does not
 copy it twice. A different score with the same file name is copied as
 `Name (2)`.
 
-The **Songs** list gives each score's title, composer, parts and the date it
-was added. The sample, Mahler's *Die zwei blauen Augen*, is always there,
+The **Songs** list shows how each score begins, so you can recognise a piece by
+its first line, with its title, composer, parts and the date it was added. The
+pictures appear one by one while the list is open. They leave out the words
+(lyrics, dynamics, tempo), which would be too small to read, and a score with
+many parts shows only its top staves. The sample, Mahler's *Die zwei blauen Augen*, is always there,
 marked *(built in)*. A file in `Songs` that cannot be read is still listed,
 marked *(cannot be read)*, so you can see it and remove it.
 
