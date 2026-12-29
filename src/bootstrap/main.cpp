@@ -288,6 +288,13 @@ class PracticeTakesApplication final : public juce::JUCEApplication
                     performance::markMainWindowVisible();
                 },
                 [this] { content->initialiseAudioAfterLaunch(); });
+            // Not in an instance a harness drives: it must not take the media
+            // keys from the application someone is using.
+            if (!testControlChannelRequested && testControlState.isEmpty() &&
+                uiValidationScenario.isEmpty())
+            {
+                content->startMediaKeys();
+            }
             if (uiValidationScenario.isNotEmpty())
             {
                 content->runUiValidationScenario(uiValidationScenario);

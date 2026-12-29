@@ -186,6 +186,7 @@ void MainComponent::finishScoreImport(const score::musicxml::MusicXmlImportResul
     const ScoreImportSummary& summary =
         scoreImport.apply(result, opened.getFullPathName().toStdString());
     followNewScore(result);
+    mediaKeyFollower.update();
 
 #if PRACTICE_TAKES_ENABLE_TEST_CONTROL
     // An approved state that opens a score into a tool wants the tool in the

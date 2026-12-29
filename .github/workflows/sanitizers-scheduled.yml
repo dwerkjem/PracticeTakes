@@ -47,7 +47,7 @@ jobs:
           bash tools/scripts/build/check-linux-build-dependencies.sh --install
           sudo apt-get install --yes ninja-build
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         uses: ./.github/actions/rust-toolchain
 
       - name: Configure

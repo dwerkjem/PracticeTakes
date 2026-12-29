@@ -304,6 +304,8 @@ void readAllSettings(
     }
     state.keepTargetWhenScoreOpens = boolean(practice, "keepTargetWhenScoreOpens", false);
     state.targetFollowsScore = boolean(practice, "targetFollowsScore", true);
+    model.carriesMediaKeys = practice != nullptr && hasProperty(*practice, "respondToMediaKeys");
+    state.respondToMediaKeys = boolean(practice, "respondToMediaKeys", true);
     state.countInWhenRecordingDuringPlayback =
         boolean(practice, "countInWhenRecordingDuringPlayback", false);
 
@@ -386,6 +388,7 @@ SettingsTransferEncodeResult SettingsTransferCodec::encode(const SettingsTransfe
     practice->setProperty("timingOffBeatMs", state.timingOffBeatMs);
     practice->setProperty("keepTargetWhenScoreOpens", state.keepTargetWhenScoreOpens);
     practice->setProperty("targetFollowsScore", state.targetFollowsScore);
+    practice->setProperty("respondToMediaKeys", state.respondToMediaKeys);
     practice->setProperty(
         "countInWhenRecordingDuringPlayback", state.countInWhenRecordingDuringPlayback);
     settings->setProperty("practice", practice.release());
@@ -654,6 +657,11 @@ SettingsTransferModel SettingsTransferCodec::withLocalPreferences(
     state.chosenTargetWritten = local.chosenTargetWritten;
     // Nor the library's folder: a path on this machine (media-library).
     state.libraryFolder = local.libraryFolder;
+    if (!imported.carriesMediaKeys)
+    {
+        state.respondToMediaKeys = local.respondToMediaKeys;
+        imported.carriesMediaKeys = true;
+    }
     if (imported.carriesAllSettings)
     {
         return imported;

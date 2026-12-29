@@ -25,6 +25,7 @@
 #include "../tools/ToolInstanceAllocator.h"
 #include "../tools/ToolInstanceId.h"
 #include "state/following/KeyInForceFollower.h"
+#include "state/following/MediaKeyFollower.h"
 #include "state/following/TargetClockFollower.h"
 #include "ui/library/LibraryWindow.h"
 #include "ui/main_window/TransportStrip.h"
@@ -101,6 +102,11 @@ class MainComponent final
     [[nodiscard]] AppSettings::FullscreenMode fullscreenMode() const noexcept;
     void restoreLoadedWorkspace();
     void initialiseAudioAfterLaunch();
+
+    // Answer the system's media buttons from here on (openspec/changes/
+    // media-keys), once the window is on screen. Never called for a capture
+    // instance.
+    void startMediaKeys();
     void runUiValidationScenario(const juce::String& scenario);
 
 #if PRACTICE_TAKES_ENABLE_TEST_CONTROL
@@ -550,6 +556,12 @@ class MainComponent final
     // Keeps the target's key on the measure the music is at, which every tool
     // spells and draws in. After the clock, the score and the target it reads.
     KeyInForceFollower keyFollower{practiceClock, scoreImport.currentScoreHolder(), currentTarget};
+
+    // The keyboard's and headset's play, pause and stop buttons. After the
+    // clock it drives and the score it names.
+    MediaKeyFollower mediaKeyFollower{
+        practiceClock, scoreImport.currentScoreHolder(), mediaKeyActions()};
+    [[nodiscard]] MediaKeyFollower::Shell mediaKeyActions();
 
     // The clock's controls, which the window's control strip lays out beside
     // the menus. Declared after the clock it listens to, so it stops listening

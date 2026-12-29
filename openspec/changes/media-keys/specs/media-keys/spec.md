@@ -17,7 +17,8 @@ in front. They SHALL NOT start a recording.
 ### Requirement: Next and previous move by a bar
 Next SHALL move to the next bar. Previous SHALL move to the start of the current
 bar when more than one beat into it, and to the bar before otherwise. Neither
-SHALL do anything while a take is recorded.
+SHALL do anything while a take is recorded or a count-in is sounding, and next
+SHALL do nothing in the last bar.
 
 #### Scenario: Previous, just into a bar
 - **WHEN** the clock is less than a beat into bar 5 and previous is pressed
@@ -29,7 +30,8 @@ SHALL do anything while a take is recorded.
 
 ### Requirement: The desktop shows the open score
 While a score is open, the system's media controls SHALL show its title and
-composer, and whether it is playing, paused or stopped.
+composer, and whether it is playing, paused or stopped. A position chosen in
+those controls SHALL move the clock there.
 
 #### Scenario: A different score
 - **WHEN** another score is opened

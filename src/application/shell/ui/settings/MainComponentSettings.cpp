@@ -175,7 +175,7 @@ void MainComponent::showSettings()
     const auto safeThis = juce::Component::SafePointer<MainComponent>(this);
     settingsWindow = std::make_unique<SettingsWindow>(
         audioInputService, midiInputService, practiceClock, referencePitch, currentTarget,
-        takeRecorder,
+        takeRecorder, mediaKeyFollower,
         [safeThis]
         {
             // The metronome and the count-in are saved as they change, like
@@ -672,6 +672,7 @@ void MainComponent::applyPracticePreferences(const AppSettings::State& state)
     currentTarget.keepChosenWhenScoreOpens = state.keepTargetWhenScoreOpens;
     libraryFolderSetting = state.libraryFolder;
     currentTarget.followScoreWhilePlaying = state.targetFollowsScore;
+    mediaKeyFollower.setEnabled(state.respondToMediaKeys);
 }
 
 void MainComponent::resetCurrentTool()
@@ -796,6 +797,7 @@ AppSettings::State MainComponent::captureSettingsState()
     state.keepTargetWhenScoreOpens = currentTarget.keepChosenWhenScoreOpens;
     state.libraryFolder = libraryFolderSetting;
     state.targetFollowsScore = currentTarget.followScoreWhilePlaying;
+    state.respondToMediaKeys = mediaKeyFollower.isEnabled();
     if (const auto target = currentTarget.target();
         target != nullptr && target->origin == pitch::TargetOrigin::chosen)
     {

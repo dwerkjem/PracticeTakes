@@ -423,7 +423,8 @@ the magnifying glass in the title strip or Ctrl+K.
 
 - **The index is Tantivy**, in the Rust crate `src/search`, behind a C
   interface of a dozen functions (`src/platform/search/SearchIndexFfi.h`).
-  CMake builds it through Corrosion (`tools/cmake/Search.cmake`).
+  CMake builds it through Corrosion (`tools/cmake/Native.cmake`), as part of
+  the one Rust static library, `src/native`.
   `search::SearchIndex` is the only caller: a JUCE-free RAII wrapper that
   replaces a kind's documents and returns hits as plain structs.
 - **It lives in memory** and is rebuilt from the application's state when the
@@ -443,6 +444,29 @@ the magnifying glass in the title strip or Ctrl+K.
   (milliseconds for a few thousand documents). The library's songs and takes
   are listed on `libraryWork` and replaced when they arrive. No tool reaches
   the index.
+
+## Media keys
+
+The play, pause and stop buttons of a keyboard, a headset or the desktop's own
+media controls (the `media-keys` change).
+
+- **Rust speaks to the system** (`src/native`, through `souvlaki`): MPRIS on
+  Linux, the media transport controls on Windows, the Now Playing centre on
+  macOS. `platform/mediakeys/SystemControls` is the only caller, and an
+  interface, so tests never take the keys of the machine they run on.
+- **`MediaKeyActions.h`** (JUCE-free) holds every rule: a button and the clock's
+  state in, an action out.
+- **`MediaKeys`** registers and withdraws, tells the system only what changed,
+  and queues each button to the message thread. The system may call from any
+  thread, never the audio thread.
+- **`MediaKeyFollower`** (`shell/state/following/`) joins it to `PracticeClock`.
+  It is registered only while a score is open and Settings → Practice →
+  Respond to media keys is on. The shell declares it after the clock and the
+  score.
+- **An instance driven by a harness never registers**: `startMediaKeys` is not
+  called under `--test-control` or a UI validation scenario.
+- **Failure is quiet.** With no session bus the application logs one line and
+  runs without media keys.
 
 ## Evaluation
 

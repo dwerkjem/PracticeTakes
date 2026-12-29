@@ -32,7 +32,7 @@ Prerequisites for each platform are in
 | Change under | Run |
 |---|---|
 | `src/**` (C++) | `cmake -S . -B build -DBUILD_TESTING=ON && cmake --build build --target PracticeTakesTests && ctest --test-dir build --output-on-failure` |
-| `src/search/**` (the search index, Rust) | `cargo test` and `cargo clippy` from `src/search/`; the C++ tests above search through it too |
+| `src/search/**`, `src/native/**` (the search index and the media keys, Rust) | `cargo test --workspace` and `cargo clippy --workspace` from `src/native/`; the C++ tests above search through it too |
 | `src/services/**` (the feedback worker, TypeScript) | `npm run check && npm run test` from `src/services/` |
 | `tools/scripts/**` (Python tooling) | `python tools/scripts/run_tests.py` |
 

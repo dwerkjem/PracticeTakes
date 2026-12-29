@@ -40,6 +40,10 @@ struct SettingsTransferModel
     // (SettingsTransferCodec::withLocalPreferences).
     bool carriesAllSettings = true;
 
+    // Whether it carries "Respond to media keys", which a bundle with every
+    // other setting may be too old to: an import then keeps this machine's.
+    bool carriesMediaKeys = true;
+
     // No operator== here on purpose. `AppSettings::State` compares nothing of
     // its own, so a defaulted comparison on this type is implicitly deleted --
     // present in the header, absent at every call site, and it fails to

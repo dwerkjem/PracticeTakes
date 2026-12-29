@@ -38,6 +38,8 @@ set(PRACTICE_TAKES_SOURCES
     src/application/shell/MainComponent.h
     src/application/shell/MainComponentLifecycle.cpp
     src/application/shell/WorkspaceStartupSequence.h
+    src/application/shell/state/following/MediaKeyFollower.cpp
+    src/application/shell/state/following/MediaKeyFollower.h
     src/application/shell/state/appearance/MainComponentAppearance.cpp
     src/application/shell/state/audio/MainComponentAudioState.cpp
     src/application/shell/state/testcontrol/MainComponentTestControl.cpp
@@ -263,6 +265,12 @@ set(PRACTICE_TAKES_SOURCES
     src/platform/library/TakeManifest.h
     src/platform/library/TakeSaver.cpp
     src/platform/library/TakeSaver.h
+    src/platform/mediakeys/MediaKeyActions.h
+    src/platform/mediakeys/MediaKeys.cpp
+    src/platform/mediakeys/MediaKeys.h
+    src/platform/mediakeys/MediaKeysFfi.h
+    src/platform/mediakeys/SystemControls.cpp
+    src/platform/mediakeys/SystemControls.h
     src/platform/midi/MidiEvent.h
     src/platform/midi/MidiEventFifo.h
     src/platform/midi/MidiInputService.cpp
@@ -494,6 +502,9 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/tests/platform/evaluation/OnsetTimingTests.cpp
     src/tests/platform/evaluation/PitchContourTests.cpp
     src/tests/platform/evaluation/TakeReviewTests.cpp
+    src/tests/application/shell/state/following/MediaKeyFollowerTests.cpp
+    src/tests/platform/mediakeys/MediaKeyActionsTests.cpp
+    src/tests/platform/mediakeys/MediaKeysTests.cpp
     src/tests/platform/search/ScoreSearchTests.cpp
     src/tests/platform/search/SearchIndexTests.cpp
     src/tests/platform/take/TakeAssemblerTests.cpp
@@ -574,6 +585,8 @@ set(PRACTICE_TAKES_TEST_SOURCES
     src/platform/library/TakeFiles.cpp
     src/platform/library/TakeManifest.cpp
     src/platform/library/TakeSaver.cpp
+    src/application/shell/state/following/MediaKeyFollower.cpp
+    src/platform/mediakeys/MediaKeys.cpp
     src/platform/search/SearchIndex.cpp
     src/platform/take/TakeRecorder.cpp
     src/platform/evaluation/OnsetDetector.cpp
