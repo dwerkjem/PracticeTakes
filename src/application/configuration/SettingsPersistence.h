@@ -120,6 +120,10 @@ struct State
     // Whether a score's target follows the note being sung while the clock
     // plays (now-and-next).
     bool targetFollowsScore = true;
+
+    // Whether the play, pause and stop buttons of a keyboard or headset drive
+    // the open score (media-keys).
+    bool respondToMediaKeys = true;
     AppDefaults::TunerSettings tuner = AppDefaults::tunerDefaults();
     juce::String tunerBounds;
     juce::String spectrogramBounds;

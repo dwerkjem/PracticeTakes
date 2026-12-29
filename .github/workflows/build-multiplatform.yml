@@ -244,7 +244,7 @@ jobs:
         if: ${{ env.BUILD_NEEDED == 'true' }}
         run: bash tools/scripts/build/check-linux-build-dependencies.sh --install
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         if: ${{ env.BUILD_NEEDED == 'true' }}
         uses: ./.github/actions/rust-toolchain
 
@@ -488,7 +488,7 @@ jobs:
             choco install nsis --yes --no-progress --version ${env:NSIS_VERSION} --allow-downgrade
           }
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         if: ${{ env.BUILD_NEEDED == 'true' }}
         uses: ./.github/actions/rust-toolchain
 
@@ -751,7 +751,7 @@ jobs:
         shell: bash
         run: echo "version=$(python3 tools/scripts/release/version.py current)" >> "${GITHUB_OUTPUT}"
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         if: ${{ env.BUILD_NEEDED == 'true' }}
         uses: ./.github/actions/rust-toolchain
 

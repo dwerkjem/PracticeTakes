@@ -93,6 +93,20 @@ runs, and Settings says why the metronome is silent.
 
 ![The title bar's transport while the sample score plays: Pause, Stop, Bar 3 beat 2, 100%, Click and Loop](images/transport-playing.png)
 
+### Using the media buttons on your keyboard or headset
+
+With a score open, the play/pause and stop buttons on your keyboard or headset
+work like **Play** and **Stop**, even while another window is in front.
+**Next** moves to the next bar. **Previous** goes back to the start of the bar,
+or to the bar before when you're still on its first beat. They never start a
+recording, and while you're recording a take, next and previous do nothing.
+
+Your desktop's media controls show the score's title and composer too, which may
+include the lock screen.
+
+With no score open, the buttons are left to your other players. To leave them
+alone always, turn off **Settings → Practice → Respond to media keys**.
+
 ### Hearing the score, one hand at a time
 
 **Mix** opens a panel where the score can play along with the clock:

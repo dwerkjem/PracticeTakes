@@ -996,6 +996,22 @@ TEST_CASE(
     CHECK(AppSettings::load(reader).state.countInWhenRecordingDuringPlayback);
 }
 
+TEST_CASE("responding to media keys survives a round trip, and is on", "[settings][persistence]")
+{
+    CHECK(AppSettings::State{}.respondToMediaKeys);
+
+    TemporarySettingsFile temporary;
+    {
+        juce::PropertiesFile writer(temporary.path, settingsOptions());
+        AppSettings::State expected;
+        expected.respondToMediaKeys = false;
+        AppSettings::store(writer, expected);
+        REQUIRE(writer.saveIfNeeded());
+    }
+    juce::PropertiesFile reader(temporary.path, settingsOptions());
+    CHECK_FALSE(AppSettings::load(reader).state.respondToMediaKeys);
+}
+
 TEST_CASE(
     "the text size survives a round trip, and a missing or odd one loads at 100",
     "[settings][persistence][text-size]")

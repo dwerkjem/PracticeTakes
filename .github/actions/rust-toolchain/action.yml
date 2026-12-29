@@ -1,10 +1,10 @@
-# The Rust toolchain the search index needs (src/search, built by CMake through
-# Corrosion: tools/cmake/Search.cmake). GitHub's Ubuntu, macOS and Windows x64
+# The Rust toolchain the application needs (src/native, built by CMake through
+# Corrosion: tools/cmake/Native.cmake). GitHub's Ubuntu, macOS and Windows x64
 # images already carry one, and then this does nothing; a container (the
 # Debian 12 package build) or an image without one gets a minimal stable
 # toolchain from rustup, for the runner's own architecture.
 name: Rust toolchain
-description: Make cargo and rustc (1.86 or newer) available, installing them with rustup when missing.
+description: Make cargo and rustc (1.87 or newer) available, installing them with rustup when missing.
 runs:
   using: composite
   steps:

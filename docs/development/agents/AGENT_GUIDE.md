@@ -13,8 +13,10 @@ process is intentionally light — see `.github/CONTRIBUTING.md` for when a chan
 needs an OpenSpec proposal (`openspec/changes/`) versus a straight PR.
 
 There is also a small Cloudflare Worker service, `src/services/feedback-intake`
-(TypeScript), that receives in-app feedback submissions, and one Rust crate,
-`src/search`, which wraps the Tantivy search index behind a C interface.
+(TypeScript), that receives in-app feedback submissions, and two Rust
+crates: `src/search`, which wraps the Tantivy search index behind a C interface,
+and `src/native`, which holds the media keys and builds both into the one static
+library the application links.
 
 ## Commands
 
@@ -88,17 +90,18 @@ build). `CLANG_FORMAT`/`CLANG_TIDY`/`CLANG_TIDY_BUILD_DIR` env vars override
 tool paths / build dir. Local pre-commit only runs `clang-format`; `clang-tidy`
 runs in CI (PR check-only, plus an auto-fix commit to `main`).
 
-### Rust search index (`src/search`)
+### Rust (`src/native`, `src/search`)
 
 ```bash
-cd src/search && cargo test && cargo clippy -- -D warnings && cargo fmt --check
+cd src/native && cargo test --workspace && cargo clippy --workspace -- -D warnings && cargo fmt --all --check
 ```
 
-The crate wraps Tantivy behind a C interface; CMake builds and links it
-through Corrosion (`tools/cmake/Search.cmake`), so a Rust toolchain (1.86+,
-from rustup) is a build requirement. Point `--target-dir` outside the source
-tree, or let CMake build it into `build/`: nothing under `src/search/target`
-is tracked.
+`src/native` is the workspace: one lock file, and the only static library, since
+two would each carry Rust's standard library. New Rust goes in it or in a crate
+it depends on, behind a C interface. CMake builds and links it through Corrosion
+(`tools/cmake/Native.cmake`), so a Rust toolchain (1.87+, from rustup) is a
+build requirement. Point `--target-dir` outside the source tree, or let CMake
+build it into `build/`: nothing under `src/native/target` is tracked.
 
 ### TypeScript service (`src/services/feedback-intake`)
 
@@ -168,8 +171,8 @@ resolves the project from the root; the package itself still lives under
 `CLAUDE.md` is a stub that imports this guide — edit the guide, not the stub.
 
 **Never add a new top-level file or directory.** Source of any language goes
-under `src/` (`src/services` is the TypeScript worker, `src/search` the Rust
-search index, `src/tests` the C++ tests); build/packaging/tooling inputs under `tools/` (`tools/cmake`,
+under `src/` (`src/services` is the TypeScript worker, `src/search` and
+`src/native` the Rust, `src/tests` the C++ tests); build/packaging/tooling inputs under `tools/` (`tools/cmake`,
 `tools/packaging`, `tools/scripts`, `tools/secret-patterns`, `tools/VERSION`,
 `tools/vcpkg.json`); community-health files under `.github/`; documentation
 and shared schemas under `docs/` (`docs/contracts`). `openspec/` is the one
@@ -268,7 +271,9 @@ ARCHITECTURE.md § Evaluation), `midi/`
   layer that is where every rule worth asserting about the event stream lives,
   and a JUCE-free tracker that turns the stream into per-note sounding
   durations (key *and* sustain pedal; see
-  `docs/development/architecture/note-sounding.md`) — and `score/` — a JUCE-free score
+  `docs/development/architecture/note-sounding.md`), `mediakeys/` (the system's
+  play, pause and stop buttons: JUCE-free `MediaKeyActions.h` holding every rule,
+  and the `MediaKeys` service; see ARCHITECTURE.md § Media keys) — and `score/` — a JUCE-free score
   model (`Score`, `TempoMap`, `Pitch`, `MusicalTime`, `CurrentScore`) plus a
   MusicXML importer under `score/musicxml/`. `score/` has three application
   consumers: the shell's Open Score command, which imports a file and publishes

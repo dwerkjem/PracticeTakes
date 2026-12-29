@@ -246,6 +246,7 @@ Shared by every instrument.
 | Feature | What it does | Status | Issue |
 |---|---|---|---|
 | Practice clock | Play, pause, stop and a count-in; a metronome on every beat, the first of each bar accented; the tempo from 5% to 200%; and looping the score | ✅ | [#36](https://github.com/dwerkjem/PracticeTakes/issues/36) |
+| Media keys | Play, pause and stop from your keyboard, headset or desktop's media controls, even from another window; next and previous move a bar | ✅ | [#408](https://github.com/dwerkjem/PracticeTakes/pull/408) |
 
 #### The take itself
 

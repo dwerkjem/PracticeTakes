@@ -35,7 +35,7 @@ jobs:
         id: dependencies
         run: bash tools/scripts/build/check-linux-build-dependencies.sh --install
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         uses: ./.github/actions/rust-toolchain
 
       - name: Configure

@@ -1,0 +1,33 @@
+# Every Rust crate the application uses, built as the one static library it
+# links (openspec/changes/media-keys, design.md decision 2): each Rust static
+# library carries its own copy of Rust's standard library, and two of them in
+# one program can clash. The search index is the crate in src/search; the media
+# keys, small enough to need no crate of their own, are here. Built by CMake
+# through Corrosion (tools/cmake/Native.cmake); not a crate anyone publishes.
+[package]
+name = "practice_takes_native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+path = "src/lib.rs"
+
+# One Cargo.lock, here, for both crates.
+[workspace]
+members = ["../search"]
+
+[dependencies]
+practice_takes_search = { path = "../search" }
+# The system's media controls: MPRIS, Windows' and macOS's. On Linux through
+# zbus, which is Rust throughout, so no D-Bus headers are needed to build and
+# no D-Bus package to install.
+souvlaki = { version = "=0.9.3", default-features = false, features = ["use_zbus"] }
+
+[profile.release]
+# Built once per configure; a smaller library links faster into every target.
+codegen-units = 4
+lto = "thin"

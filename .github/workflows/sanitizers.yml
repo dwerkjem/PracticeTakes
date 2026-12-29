@@ -77,7 +77,7 @@ jobs:
           ccache --max-size=1G
           ccache --zero-stats
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         uses: ./.github/actions/rust-toolchain
 
       - name: Configure
@@ -125,7 +125,7 @@ jobs:
           bash tools/scripts/build/check-linux-build-dependencies.sh --install
           sudo apt-get install --yes ninja-build clang-20
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         uses: ./.github/actions/rust-toolchain
 
       - name: Configure

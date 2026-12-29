@@ -632,6 +632,7 @@ TEST_CASE("every setting travels in a transfer file, the devices too", "[setting
     state.minimumLevelDb = -45.0;
     state.keepTargetWhenScoreOpens = true;
     state.targetFollowsScore = false;
+    state.respondToMediaKeys = false;
     state.countInWhenRecordingDuringPlayback = true;
     state.midiInputDeviceIdentifier = "usb-midi-7";
     state.midiInputDeviceName = "Casio PX-S1100";
@@ -665,6 +666,7 @@ TEST_CASE("every setting travels in a transfer file, the devices too", "[setting
     CHECK(imported.minimumLevelDb == Catch::Approx(-45.0));
     CHECK(imported.keepTargetWhenScoreOpens);
     CHECK_FALSE(imported.targetFollowsScore);
+    CHECK_FALSE(imported.respondToMediaKeys);
     CHECK(imported.countInWhenRecordingDuringPlayback);
     CHECK(imported.midiInputDeviceIdentifier == "usb-midi-7");
     CHECK(imported.midiInputDeviceName == "Casio PX-S1100");
@@ -759,6 +761,30 @@ TEST_CASE(
     CHECK(merged.state.audioDeviceState.contains("Mic"));
     CHECK(merged.state.audioDeviceState.contains("Headphones"));
     CHECK_FALSE(merged.state.audioDeviceState.contains("Other"));
+}
+
+TEST_CASE(
+    "a bundle from before the media keys leaves them as they are here",
+    "[settings][transfer]")
+{
+    SettingsTransferModel exported;
+    exported.state.metronomeVolume = 0.2;
+    auto parsed = parsedDocument(encodedDocument(exported));
+    auto* settings = parsed.getProperty("settings", {}).getDynamicObject();
+    REQUIRE(settings != nullptr);
+    auto* practice = settings->getProperty("practice").getDynamicObject();
+    REQUIRE(practice != nullptr);
+    practice->removeProperty("respondToMediaKeys");
+
+    const auto decoded =
+        SettingsTransferCodec::decode(serializedDocument(parsed), {{0, 0, 2560, 1440}});
+    REQUIRE(decoded.model.has_value());
+    AppSettings::State local;
+    local.respondToMediaKeys = false;
+
+    const auto merged = SettingsTransferCodec::withLocalPreferences(*decoded.model, local);
+    CHECK_FALSE(merged.state.respondToMediaKeys);
+    CHECK(merged.state.metronomeVolume == Catch::Approx(0.2));
 }
 
 TEST_CASE(

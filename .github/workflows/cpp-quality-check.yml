@@ -70,7 +70,7 @@ jobs:
           ccache --max-size=1G
           ccache --zero-stats
 
-      - name: Rust toolchain for the search index
+      - name: Rust toolchain
         uses: ./.github/actions/rust-toolchain
 
       - name: Configure compilation database

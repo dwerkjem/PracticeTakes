@@ -275,6 +275,50 @@ AppSettings::FullscreenMode MainComponent::fullscreenMode() const noexcept
     return selectedFullscreenMode;
 }
 
+MediaKeyFollower::Shell MainComponent::mediaKeyActions()
+{
+    MediaKeyFollower::Shell actions;
+    actions.untitledName = [this]
+    {
+        return juce::File(juce::String::fromUTF8(scoreImport.currentScoreFile().c_str()))
+            .getFileNameWithoutExtension()
+            .toStdString();
+    };
+    actions.raise = [this]
+    {
+        auto* top = getTopLevelComponent();
+        if (top == nullptr)
+        {
+            return;
+        }
+        if (auto* window = dynamic_cast<juce::ResizableWindow*>(top))
+        {
+            window->setMinimised(false);
+        }
+        top->toFront(true);
+    };
+    // As the window's close button does.
+    actions.quit = []
+    {
+        if (auto* application = juce::JUCEApplication::getInstance())
+        {
+            application->systemRequestedQuit();
+        }
+    };
+    return actions;
+}
+
+void MainComponent::startMediaKeys()
+{
+    mediaKeyFollower.start(mediakeys::makeSystemControls(
+        juce::JUCEApplication::getInstance()->getApplicationName().toStdString(),
+        [this]() -> void*
+        {
+            auto* peer = getPeer();
+            return peer != nullptr ? peer->getNativeHandle() : nullptr;
+        }));
+}
+
 void MainComponent::initialiseAudioAfterLaunch()
 {
     juce::Component::SafePointer<MainComponent> safeThis(this);

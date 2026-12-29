@@ -1285,12 +1285,14 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
                 pitch::ReferencePitch& applicationReferencePitch,
                 pitch::CurrentTarget& applicationTarget,
                 take::TakeRecorder& takeRecorder,
+                MediaKeyFollower& mediaKeyFollower,
                 AudioInputService& inputService,
                 Theme initialTheme,
                 std::function<void()> countInHandler)
                 : onPreset(std::move(presetHandler)), clock(practiceClock),
                   reference(applicationReferencePitch), target(applicationTarget),
-                  recorder(takeRecorder), onCountInChanged(std::move(countInHandler)),
+                  recorder(takeRecorder), mediaKeys(mediaKeyFollower),
+                  onCountInChanged(std::move(countInHandler)),
                   minimumLevelMeter(
                       inputService,
                       [this] { return recorder.minimumLevelDb(); },
@@ -1478,6 +1480,22 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
                 appearance::setIcon(countInWhenPlayingToggle, appearance::Icon::circleDot);
                 addAndMakeVisible(countInWhenPlayingToggle);
 
+                // The play, pause and stop buttons of a keyboard or headset
+                // (media-keys).
+                mediaKeysToggle.setComponentID("settings-media-keys");
+                mediaKeysToggle.setToggleState(mediaKeys.isEnabled(), juce::dontSendNotification);
+                mediaKeysToggle.setTooltip(l10n::text("settings.practice.media-keys.tooltip"));
+                mediaKeysToggle.onClick = [this]
+                {
+                    mediaKeys.setEnabled(mediaKeysToggle.getToggleState());
+                    if (onCountInChanged)
+                    {
+                        onCountInChanged();
+                    }
+                };
+                appearance::setIcon(mediaKeysToggle, appearance::Icon::play);
+                addAndMakeVisible(mediaKeysToggle);
+
                 // How a note nothing else spells is spelled -- one sung or
                 // played, or a key clicked -- with no score open. A score's own
                 // key, and the notes it writes, always come first.
@@ -1585,6 +1603,8 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
                 followToggle.setBounds(bounds.removeFromTop(px(30)).withWidth(px(430)));
                 bounds.removeFromTop(px(6));
                 countInWhenPlayingToggle.setBounds(bounds.removeFromTop(px(30)).withWidth(px(430)));
+                bounds.removeFromTop(px(6));
+                mediaKeysToggle.setBounds(bounds.removeFromTop(px(30)).withWidth(px(430)));
                 contentEndsAt(bounds.getY());
             }
 
@@ -1680,6 +1700,7 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
             pitch::ReferencePitch& reference;
             pitch::CurrentTarget& target;
             take::TakeRecorder& recorder;
+            MediaKeyFollower& mediaKeys;
             std::function<void()> onCountInChanged;
             juce::Label countInLabel;
             juce::ComboBox countInBox;
@@ -1726,6 +1747,7 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
             juce::ToggleButton followToggle{l10n::text("settings.practice.target-follows")};
             juce::ToggleButton countInWhenPlayingToggle{
                 l10n::text("settings.practice.count-in-when-playing")};
+            juce::ToggleButton mediaKeysToggle{l10n::text("settings.practice.media-keys")};
 
             // A treble staff with the chosen key's sharps or flats, where they
             // are written.
@@ -1888,6 +1910,7 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
             pitch::ReferencePitch& referencePitch,
             pitch::CurrentTarget& currentTarget,
             take::TakeRecorder& takeRecorder,
+            MediaKeyFollower& mediaKeyFollower,
             std::function<void()> clockSettingsHandler,
             int pedalDownThreshold,
             Theme initialTheme,
@@ -1922,6 +1945,7 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
                   referencePitch,
                   currentTarget,
                   takeRecorder,
+                  mediaKeyFollower,
                   inputService,
                   initialTheme,
                   std::move(clockSettingsHandler)),
@@ -2110,6 +2134,7 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
         pitch::ReferencePitch& referencePitch,
         pitch::CurrentTarget& currentTarget,
         take::TakeRecorder& takeRecorder,
+        MediaKeyFollower& mediaKeyFollower,
         std::function<void()> clockSettingsHandler,
         int pedalDownThreshold,
         Theme initialTheme,
@@ -2138,11 +2163,12 @@ class MainComponent::SettingsWindow final : public juce::DocumentWindow
         setContentOwned(
             new Content(
                 audioInputService, midiInputService, practiceClock, referencePitch, currentTarget,
-                takeRecorder, std::move(clockSettingsHandler), pedalDownThreshold, initialTheme,
-                std::move(appearanceHandler), initialTextScale, std::move(textScaleHandler),
-                std::move(presetHandler), std::move(midiSelectionHandler),
-                std::move(pedalThresholdHandler), std::move(saveHandler), std::move(importHandler),
-                std::move(exportHandler), std::move(feedbackHandler), std::move(resetToolHandler),
+                takeRecorder, mediaKeyFollower, std::move(clockSettingsHandler), pedalDownThreshold,
+                initialTheme, std::move(appearanceHandler), initialTextScale,
+                std::move(textScaleHandler), std::move(presetHandler),
+                std::move(midiSelectionHandler), std::move(pedalThresholdHandler),
+                std::move(saveHandler), std::move(importHandler), std::move(exportHandler),
+                std::move(feedbackHandler), std::move(resetToolHandler),
                 std::move(resetAudioHandler), std::move(resetLayoutHandler),
                 std::move(resetAllHandler)),
             true);

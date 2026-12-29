@@ -112,6 +112,8 @@ language: English
 "settings.practice.description" = "Apply a coordinated set of tuner controls for the material you are practicing, choose how many bars the metronome counts in, set the pitch everything tunes to, the key heard notes are spelled in, and how close a sung note must be to be in tune."
 "settings.practice.keep-target" = "Keep my target when a score opens"
 "settings.practice.keep-target.tooltip" = "Off: opening a score aims at its first note. On: a target you chose stays until you choose another"
+"settings.practice.media-keys" = "Respond to media keys"
+"settings.practice.media-keys.tooltip" = "The play, pause and stop buttons on your keyboard or headset control the open score, even from another window. Next and previous move one bar. Off: they are left to other players"
 "settings.practice.minimum-level" = "Ignore sound below"
 "settings.practice.minimum-level.meter.tooltip" = "Your microphone's level now. Sound in the grey part, under the line, is ignored; sound past the line counts as playing or singing. Set the line just above the room when you are silent"
 "settings.practice.minimum-level.suffix" = " dB"
